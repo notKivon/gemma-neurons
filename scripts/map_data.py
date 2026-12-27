@@ -6,6 +6,8 @@ P=Path(__file__).resolve().parent.parent; OUT=P/'map/site/data'; z=np.load(P/'ma
 names=(P/'map/theme_names.txt').read_text().strip().split('\n'); f,E,c=[z[k] for k in('f','E','c')]; Y,Q,rad=[lay[k] for k in('Y','Q','rad')]; n=len(f); k=len(rad); assert len(names)==k,(len(names),k)
 R={int(r['feature']):r for r in csv.DictReader(open(P/'layer17_labels.csv'))}; r2=lambda v:round(float(v),2)
 cap=lambda s:s[0].upper()+s[1:]
+# flat layout from map_graph.py, centred, with y pointing up like the 3D one
+Y2,Q2,rad2=z['Y'],z['Q'],z['rad']; mid=((Q2-rad2[:,None]).min(0)+(Q2+rad2[:,None]).max(0))/2; Y2,Q2=[(v-mid)*[1,-1] for v in(Y2,Q2)]
 # examples: matched part marked with « », emails and phone numbers masked
 def mark(toks,acts):
     t=max(acts)*.5; s='';on=False
@@ -40,9 +42,9 @@ ty=['concept','grammar','formatting']; pct=lambda r:round(float(r['score'])*100)
 # strongest theme-to-theme links: well above what theme size alone explains
 L,lift=z['L'],z['lift']; tl={(min(a,int(b)),max(a,int(b))) for a in range(k) for b in np.argsort(-lift[a])[:4] if lift[a,b]>1.5}
 cnt=np.zeros((k,k),int); np.add.at(cnt,(c[E[:,0]],c[E[:,1]]),1); cnt=cnt+cnt.T
-J=dict(id=f.tolist(),x=[r2(v) for v in Y[:,0]],y=[r2(v) for v in Y[:,1]],z=[r2(v) for v in Y[:,2]],theme=c.tolist(),type=[ty.index(R[x]['type']) for x in f.tolist()],label=[cap(R[x]['label']) for x in f.tolist()],
+J=dict(id=f.tolist(),x=[r2(v) for v in Y[:,0]],y=[r2(v) for v in Y[:,1]],z=[r2(v) for v in Y[:,2]],x2=[r2(v) for v in Y2[:,0]],y2=[r2(v) for v in Y2[:,1]],theme=c.tolist(),type=[ty.index(R[x]['type']) for x in f.tolist()],label=[cap(R[x]['label']) for x in f.tolist()],
  peak=[round(float(R[x]['max_activation']),1) for x in f.tolist()],score=[pct(R[x]) for x in f.tolist()],
  links=[[int(a),int(b),r2(co) if d else 0,int(s)] for (a,b),co,d,s in zip(E,z['cos'],z['isd'],z['sh'])],
- themes=[dict(name=nm,x=r2(q[0]),y=r2(q[1]),z=r2(q[2]),r=r2(r)) for nm,q,r in zip(names,Q,rad)],themeLinks=[[a,b,r2(lift[a,b]),int(cnt[a,b])] for a,b in sorted(tl)])
+ themes=[dict(name=nm,x=r2(q[0]),y=r2(q[1]),z=r2(q[2]),r=r2(r),x2=r2(p[0]),y2=r2(p[1]),r2=r2(s)) for nm,q,r,p,s in zip(names,Q,rad,Q2,rad2)],themeLinks=[[a,b,r2(lift[a,b]),int(cnt[a,b])] for a,b in sorted(tl)])
 (OUT/'map.json').write_text(json.dumps(J,ensure_ascii=False,separators=(',',':')))
 print(stat,'features with <3 examples',few,'theme links',len(tl),'map.json %.1fMB'%((OUT/'map.json').stat().st_size/1e6),'examples %.1fMB'%(sum(p.stat().st_size for p in OUT.glob('examples/*'))/1e6))

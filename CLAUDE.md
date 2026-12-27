@@ -75,13 +75,14 @@ Each test item has 8 snippets: 4 positives, 2 "hard" negatives (similar text by 
 
 ## Map
 
-`map_embed.py` embeds the labels, `map_graph.py` builds links and themes in `map/work/`, `map_layout3d.py` places them in 3D, and `map_data.py` writes `map/site/data/`. Never edit `map/site/data/` by hand: `map_data.py` deletes and rebuilds it.
+`map_embed.py` embeds the labels, `map_graph.py` builds links, themes and the 2D layout in `map/work/`, `map_layout3d.py` adds the 3D layout, and `map_data.py` writes `map/site/data/`. Never edit `map/site/data/` by hand: `map_data.py` deletes and rebuilds it.
 
 There are two kinds of link: similar decoder direction (cosine similarity in `W_dec`) and shared top snippets (at least 2 of 20). Label similarity influences which theme a feature joins but is never drawn as a link.
 
 - **Theme names are matched by position.** Line *i* of `map/theme_names.txt` names cluster *i*. If `map_graph.py` runs on changed labels or parameters, clusters can be renumbered, so rewrite the names from `map/work/clusters.txt`. `map_data.py` only checks that the count matches, so stale names go unnoticed.
 - `map_data.py` masks emails, phone numbers and US Social Security numbers in snippets. The raw data and `runs/` are unmasked.
 - `map/site/chat/` is a hand-written page telling people how to run the chat. Its prompt and commands repeat `chat/README.md`, so change both together.
+- `map.json` holds both layouts: `x`, `y`, `z` and theme `r` for 3D, `x2`, `y2` and `r2` for 2D. In `app.js`, `flat` is the view the visitor asked for and `cam.m` (0 to 1) is how far the dots have moved towards 2D. Send every camera move through `fly()`, which finishes any switch in progress.
 - The site is plain HTML, CSS and canvas JavaScript with no dependencies. Feature counts are hardcoded in `index.html` (6,256) and `app.js` (7,000), as are the `STARTERS` feature IDs in `app.js`.
 
 ## Raw data
