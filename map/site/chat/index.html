@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat with Gemma: turn its features up or down</title>
+<meta name="description" content="Run Gemma 4 E2B on your Mac and steer its replies.">
+<link rel="preload" href="../fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 10l14 4-9 10z' fill='none' stroke='%2314272f' stroke-width='2'/%3E%3Ccircle cx='9' cy='10' r='5' fill='%232458c9'/%3E%3Ccircle cx='23' cy='14' r='5' fill='%23c96a00'/%3E%3Ccircle cx='14' cy='24' r='5' fill='%23128272'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<main>
+  <nav><a href="../">← Map</a><a href="https://github.com/notKivon/gemma-neurons">Code on GitHub</a></nav>
+  <h1>Turn Gemma’s features up or down, then chat</h1>
+  <p>Here’s what happens when you turn up horror.</p>
+  <picture>
+    <source srcset="chat-dark.webp" media="(prefers-color-scheme:dark)">
+    <img src="chat-light.webp" width="1600" height="960" alt="Asked for a short story about a dog with the horror feature at +1.5, Gemma writes about whispering woods where “the silence had teeth”.">
+  </picture>
+  <p>You need a Mac with Apple silicon and 8 GB of free disk space. I built it on an M4 with 16 GB of memory and haven’t tried it with less.</p>
+
+  <h2>Have your agent set it up</h2>
+  <p>Paste this into Claude Code, Codex or another coding agent on your Mac.</p>
+  <div class="copy"><button type="button">Copy</button><pre tabindex="0">Set up the Gemma feature chat from https://github.com/notKivon/gemma-neurons on this Mac.
+
+1. Check that this Mac has Apple silicon and at least 8 GB of free disk space. If it doesn't, stop and tell me.
+2. If uv isn't installed, install it: https://docs.astral.sh/uv/getting-started/installation/
+3. Clone the repo and read chat/README.md.
+4. In the chat folder, run `uv run download.py` in the background. It downloads about 6.8 GB. If interrupted, rerun it to resume.
+5. When it prints "Done", run `uv run server.py` in the background and wait for "Ready".
+6. Open http://localhost:8017 in my browser, then tell me how to stop the chat and start it again.</pre></div>
+
+  <h2>Or do it yourself</h2>
+  <p>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, then run this in Terminal.</p>
+  <div class="copy"><button type="button">Copy</button><pre tabindex="0">git clone https://github.com/notKivon/gemma-neurons
+cd gemma-neurons/chat
+uv run download.py
+uv run server.py</pre></div>
+  <p>The download is about 6.8 GB and resumes if you run it again. When the server prints “Ready”, open <a href="http://localhost:8017">localhost:8017</a>.</p>
+</main>
+<script>
+for(const b of document.querySelectorAll('.copy button'))b.onclick=async()=>{
+  const pre=b.nextElementSibling;
+  try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied'}
+  catch{getSelection().selectAllChildren(pre);b.textContent='Selected'}
+  setTimeout(()=>b.textContent='Copy',2000)};
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/data/
+/pilot/
+/runs/*
+!/runs/run4/
+/runs/run4/*
+!/runs/run4/*_INSTRUCTIONS.txt
+/map/work/
+/map/site_2d/
+/label_these_two.md
+.venv/
+__pycache__/
+node_modules/
+.cloudflare/
+.DS_Store

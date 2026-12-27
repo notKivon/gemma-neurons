@@ -1,0 +1,13 @@
+/* Loaded after ../style.css, which lays the map out as a fixed full-screen page. */
+html,body{height:auto}
+body{display:block;overflow:auto;background:var(--panel);font-size:17px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:24px 20px 72px}
+nav{display:flex;justify-content:space-between;margin-bottom:48px;font-size:15px;font-weight:600}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.08;letter-spacing:-.025em;margin-bottom:14px}
+h2{font-size:24px;margin:44px 0 6px}
+:focus-visible{outline-offset:2px}
+img{display:block;width:100%;height:auto;margin:24px 0;border:1px solid var(--shore);border-radius:10px}
+.copy{position:relative;margin:16px 0}
+pre{margin:0;padding:18px 20px;border-radius:10px;background:var(--sea);font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy button{display:block;margin:0 0 8px auto;height:36px;padding:0 14px;border:1px solid var(--shore);border-radius:8px;background:var(--panel);font-size:14px;font-weight:600}

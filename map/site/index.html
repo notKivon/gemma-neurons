@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside Gemma 4 E2B: a map of layer 17</title>
+<meta name="description" content="An interactive 3D map of 6,256 features inside Gemma 4 E2B and how they connect.">
+<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 10l14 4-9 10z' fill='none' stroke='%2314272f' stroke-width='2'/%3E%3Ccircle cx='9' cy='10' r='5' fill='%232458c9'/%3E%3Ccircle cx='23' cy='14' r='5' fill='%23c96a00'/%3E%3Ccircle cx='14' cy='24' r='5' fill='%23128272'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="map" tabindex="0" role="img" aria-label="3D map of features grouped into themes. Arrow keys rotate, plus and minus zoom. The search box and lists reach every feature."></canvas>
+  <canvas id="labels" aria-hidden="true"></canvas>
+  <div id="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="fit" aria-label="Show whole map">Fit</button></div>
+</main>
+<aside id="panel">
+  <div id="top">
+    <label class="sr" for="q">Search features</label>
+    <input id="q" type="search" placeholder="Search features" autocomplete="off" spellcheck="false">
+    <div id="types" role="group" aria-label="Show feature types"></div>
+  </div>
+  <div id="body" tabindex="-1" aria-live="polite"><p class="dim">Loading…</p></div>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>

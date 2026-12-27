@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemma feature chat</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div id="log" aria-live="polite"></div>
+  <form id="form">
+    <textarea id="box" rows="1" aria-label="Message" placeholder="Message Gemma"></textarea>
+    <div id="bar">
+      <button type="button" id="open">Features</button>
+      <button type="button" id="new">New chat</button>
+      <button id="send">Send</button>
+    </div>
+  </form>
+</main>
+<aside id="panel" aria-label="Features"></aside>
+<script src="app.js"></script>
+</body>
+</html>
